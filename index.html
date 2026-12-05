@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lumen — light field</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="field"></canvas>
+  <header>
+    <div class="brand">
+      <span class="mark"></span>
+      <div>
+        <h1>Lumen</h1>
+        <p>A tiny light field. Move, click, and drag.</p>
+      </div>
+    </div>
+    <nav id="modes" aria-label="Field modes">
+      <button data-mode="orbit" class="active">Orbit</button>
+      <button data-mode="flow">Flow</button>
+      <button data-mode="burst">Burst</button>
+    </nav>
+  </header>
+  <aside>
+    <p id="hint">Drag to pull the lights. Click to drop a new one.</p>
+    <p class="count"><span id="count">0</span> lights</p>
+  </aside>
+  <script src="app.js"></script>
+</body>
+</html>
