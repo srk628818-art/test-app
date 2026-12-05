@@ -10,6 +10,7 @@ const hints = {
 };
 
 let mode = "orbit";
+let fade = 0.22;
 let pointer = { x: 0, y: 0, down: false };
 const lights = [];
 
@@ -61,6 +62,17 @@ canvas.addEventListener("pointerdown", (e) => {
 });
 canvas.addEventListener("pointerup", () => { pointer.down = false; });
 
+document.getElementById("trail").addEventListener("input", (e) => {
+  fade = Number(e.target.value) / 100;
+});
+
+document.getElementById("clear").addEventListener("click", () => {
+  lights.length = 0;
+  countEl.textContent = "0";
+  ctx.fillStyle = "#05070f";
+  ctx.fillRect(0, 0, innerWidth, innerHeight);
+});
+
 document.getElementById("modes").addEventListener("click", (e) => {
   const btn = e.target.closest("button");
   if (!btn) return;
@@ -72,7 +84,7 @@ document.getElementById("modes").addEventListener("click", (e) => {
 });
 
 function tick() {
-  ctx.fillStyle = "rgba(5, 7, 15, 0.22)";
+  ctx.fillStyle = `rgba(5, 7, 15, ${fade})`;
   ctx.fillRect(0, 0, innerWidth, innerHeight);
 
   for (let i = lights.length - 1; i >= 0; i--) {
