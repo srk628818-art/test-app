@@ -61,14 +61,25 @@ canvas.addEventListener("pointerdown", (e) => {
 });
 canvas.addEventListener("pointerup", () => { pointer.down = false; });
 
-document.getElementById("modes").addEventListener("click", (e) => {
-  const btn = e.target.closest("button");
+function setMode(next) {
+  const btn = document.querySelector(`#modes button[data-mode="${next}"]`);
   if (!btn) return;
-  mode = btn.dataset.mode;
+  mode = next;
   hint.textContent = hints[mode];
   for (const b of document.querySelectorAll("#modes button")) {
     b.classList.toggle("active", b === btn);
   }
+}
+
+document.getElementById("modes").addEventListener("click", (e) => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  setMode(btn.dataset.mode);
+});
+
+const keys = { 1: "orbit", 2: "flow", 3: "burst" };
+window.addEventListener("keydown", (e) => {
+  if (keys[e.key]) setMode(keys[e.key]);
 });
 
 function tick() {
