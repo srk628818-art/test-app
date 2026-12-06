@@ -10,6 +10,7 @@ const hints = {
 };
 
 let mode = "orbit";
+let running = true;
 let pointer = { x: 0, y: 0, down: false };
 const lights = [];
 
@@ -71,7 +72,14 @@ document.getElementById("modes").addEventListener("click", (e) => {
   }
 });
 
+document.getElementById("pause").addEventListener("click", (e) => {
+  running = !running;
+  e.target.textContent = running ? "Pause" : "Play";
+  if (running) tick();
+});
+
 function tick() {
+  if (!running) return;
   ctx.fillStyle = "rgba(5, 7, 15, 0.22)";
   ctx.fillRect(0, 0, innerWidth, innerHeight);
 
